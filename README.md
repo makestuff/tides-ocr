@@ -5,7 +5,7 @@ The Port of London Authority [publish tidal predictions](https://pla.co.uk/tidal
 
 **dev_ocr.ipynb:** Jupyter notebook for a more interactive experience.
 
-In order to use the Jupyter notebook, you must at least have downloaded and extracted data for 2026. You can do this with:
+In order to use the Jupyter notebook, you must at least have downloaded and extracted data for 2027. You can do this with:
 
     ./pdf2json.py 2027 1,2 0-6 48
 
