@@ -50,5 +50,11 @@ METADATA = {
       "0257" + "1.93" +
       "4860" + "3698"
     )
+  ),
+  2027: (
+    "https://pla.co.uk/sites/default/files/2026-11/PLA-Tide-Booklet-2027.pdf", 31, False, 900, 7200, 1100, (
+      "0546" + "3.81" +
+      "2979" + "-"
+    )
   )
 }

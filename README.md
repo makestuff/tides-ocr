@@ -7,6 +7,6 @@ The Port of London Authority [publish tidal predictions](https://pla.co.uk/tidal
 
 In order to use the Jupyter notebook, you must at least have downloaded and extracted data for 2026. You can do this with:
 
-    ./pdf2json.py 2026 1,2 0-6 48
+    ./pdf2json.py 2027 1,2 0-6 48
 
 If you have access to GitHub Codespaces, you can open it there. Alternatively you can install Docker Desktop and VSCode, and just clone the repo and open it in VSCode. It should be smart enough to figure out how to start it running. The Jupyter notebook makes it very easy to analyse the data.

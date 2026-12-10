@@ -37,19 +37,21 @@ def image_load_crop_fixup(name, x, y, w):
   return cv2.copyMakeBorder(cropped, 0, 10, 0, 0, cv2.BORDER_CONSTANT, value=(255, 255, 255))
 
 # The cv2.findContours() operation seems to find "inner" bounding rects sometimes (e.g the "hole" in a digit 6). We need to remove them.
-def remove_inners(bboxes):
-    n = len(bboxes)
-    bad_set = []
-    for i in range(n):
-        for j in range(n):
-            if i == j:
-                continue
-            (xi,yi,wi,hi) = bboxes[i]
-            (xj,yj,wj,hj) = bboxes[j]
-            if xj >= xi and xj+wj <= xi+wi and yj >= yi and yj+hj <= yi+hi:
-                bad_set.append(j)
-    for bad in sorted(bad_set, reverse=True):
-        del bboxes[bad]
+def remove_inners(bboxes, margin=3):
+  bad_set = set()
+
+  for i, (xi, yi, wi, hi) in enumerate(bboxes):
+    for j, (xj, yj, wj, hj) in enumerate(bboxes):
+      if i == j:
+        continue
+
+      if (xj >= xi - margin and yj >= yi - margin and xj + wj <= xi + wi + margin and yj + hj <= yi + hi + margin):
+        # Keep one copy of identical boxes
+        if (xi, yi, wi, hi) != (xj, yj, wj, hj) or i < j:
+          bad_set.add(j)
+
+  for bad in sorted(bad_set, reverse=True):
+    del bboxes[bad]
 
 # Extract columns of symbols
 def extract_columns(bboxes, threshold = 300):
